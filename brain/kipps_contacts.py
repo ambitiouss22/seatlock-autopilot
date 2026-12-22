@@ -8,6 +8,7 @@ nothing. It never raises, and never logs the key or the URL.
 """
 import asyncio
 import logging
+import os
 import sqlite3
 from concurrent.futures import Future, ThreadPoolExecutor, wait
 from datetime import datetime
@@ -154,3 +155,8 @@ def notify(conn: sqlite3.Connection, status: str, now: datetime | None = None,
 def wait_idle(timeout: float = 10) -> None:
     """Wait for queued syncs to finish (tests, and a tidy shutdown)."""
     wait(set(_pending), timeout=timeout)
+
+
+def offline_requested() -> bool:
+    """SEATLOCK_OFFLINE=1 (or true) in the process environment."""
+    return os.environ.get("SEATLOCK_OFFLINE", "").strip().lower() in ("1", "true")

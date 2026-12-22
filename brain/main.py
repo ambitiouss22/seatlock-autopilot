@@ -6,6 +6,7 @@ from typing import Annotated
 
 from fastapi import Depends, FastAPI
 
+from brain import kipps_contacts
 from brain.clock import get_now
 from brain.config import get_settings
 from brain.db import connect, get_db, init_db
@@ -32,6 +33,11 @@ async def tick_forever(seconds: int) -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    if kipps_contacts.offline_requested():
+        # A hard switch for demos: no .env value or setting can turn the Kipps sync back on.
+        kipps_contacts.disable()
+        logging.getLogger("seatlock").warning(
+            "SEATLOCK_OFFLINE is on: the Kipps Contacts sync is disabled")
     conn = connect()
     try:
         init_db(conn)

@@ -92,7 +92,14 @@ Settings are listed in `.env.example`.
 ```
 
 For a demo on a separate database and port 8001, follow **`docs/DEMO_RUNBOOK.md`**. It never touches
-`seatlock.db`.
+`seatlock.db`. The demo server must be started with `$env:SEATLOCK_OFFLINE = "1"` (with
+`$env:DB_PATH = "demo.db"`), which switches the Kipps Contacts sync off for that process so demo
+leads never reach real Kipps Contacts:
+
+```powershell
+$env:DB_PATH = "demo.db"; $env:SEATLOCK_OFFLINE = "1"
+.\.venv\Scripts\python.exe -m uvicorn brain.main:app --port 8001
+```
 
 ## Tests
 

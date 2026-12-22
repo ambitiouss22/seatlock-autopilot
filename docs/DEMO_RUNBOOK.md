@@ -27,8 +27,15 @@ Remove-Item Env:DB_PATH -ErrorAction SilentlyContinue
 
 ```powershell
 $env:DB_PATH = "demo.db"
+$env:SEATLOCK_OFFLINE = "1"
 .\.venv\Scripts\python.exe -m uvicorn brain.main:app --port 8001
 ```
+
+`SEATLOCK_OFFLINE=1` is a hard switch: at startup it turns the Kipps Contacts sync off for the
+whole server, whatever `.env` says. **Do not skip it.** Clearing `KIPPS_WEBHOOK_URL` and
+`KIPPS_WEBHOOK_KEY` in PowerShell does not work: `$env:NAME = ""` deletes the variable, so the app
+then loads the real values from `.env`. The server prints a warning on startup when the switch is
+on; if you do not see "SEATLOCK_OFFLINE is on", stop and restart it.
 
 Check from window 2: `Invoke-RestMethod http://127.0.0.1:8001/health`
 

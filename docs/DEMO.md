@@ -7,7 +7,8 @@ clients pay a small booking advance to keep one.
 
 1. `.\.venv\Scripts\python.exe scripts\load_demo_data.py --force` (just before the demo: the held
    chairs last 16 minutes).
-2. Window 1: `$env:DB_PATH = "demo.db"`, then start the server (README, "Run").
+2. Window 1: `$env:DB_PATH = "demo.db"; $env:SEATLOCK_OFFLINE = "1"`, then start the server (README,
+   "Run"). The second variable keeps demo leads out of real Kipps Contacts.
 3. Window 2: set up `$headers` and `Call` from the README.
 4. Browser: open `/dashboard` and sign in. Check that `OWNER_PHONE` is set in `.env`.
 5. Live WhatsApp needs a connected Kipps agent, which is **not yet verified**. Without it, use the
