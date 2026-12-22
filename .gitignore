@@ -1,0 +1,23 @@
+.env
+__pycache__/
+.venv/
+.venv/
+*.db
+key.txt
+docs/api-samples/
+*.db-wal
+*.db-shm
+demo.db
+# local environment files; the example is meant to be committed
+.env.*
+!.env.example
+*.db*
+# local helper scripts and ids
+*.ps1
+org.txt
+
+# demo output, test cache, local tool settings
+demo*.json
+.pytest_cache/
+demo*.json
+.pytest_cache/
