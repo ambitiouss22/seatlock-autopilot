@@ -8,8 +8,18 @@ Built for the Kipps.AI Developer Hackathon. Honest limits are in `docs/SUBMISSIO
 
 ## The flow
 
-chat → qualify → check live chair capacity → hold a chair for 16 minutes → Razorpay test payment
-link → paid → confirmed.
+chat → pick a service → pick a day and time → check live chair capacity → hold a chair for
+16 minutes → Razorpay test payment link → paid → confirmed.
+
+## Services menu
+
+The agent first shows the services menu (haircut, hair spa, colour, facial, manicure and pedicure,
+bridal makeup), then asks for a day and time and checks live chair availability for that slot before
+holding it. The advance is Rs 299 for every service and is adjusted in the final bill. The full menu
+and the conversation order are in `docs/KIPPS_AGENT_SETUP.md`.
+
+Limit: the menu is handled by the agent. Seat capacity is locked at chair level and is shared across
+services; service-wise duration is a next step.
 
 ## The 7 tools the Kipps agent calls
 

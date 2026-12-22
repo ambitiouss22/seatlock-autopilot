@@ -92,3 +92,27 @@ templates needs the Kipps request format (see the TODOs in `brain/kipps.py`).
 - [ ] Keep `KIPPS_MOCK=1` until the send path, auth header and body in `brain/kipps.py` are confirmed.
       Until then, timed messages are only recorded in the outbox and are not delivered.
 - [ ] Stop the tunnel when you are done.
+
+
+## Services menu and conversation order
+
+Menu configured in the agent instructions:
+
+| Service | Price | Duration |
+|---|---|---|
+| Haircut (women) | Rs 600 | about 45 min |
+| Haircut (men) | Rs 350 | about 30 min |
+| Hair spa | Rs 1200 | about 60 min |
+| Hair colour (global) | Rs 2500 onwards | about 90 min |
+| Facial (glow) | Rs 1500 | about 60 min |
+| Manicure and pedicure | Rs 900 | about 60 min |
+| Bridal / party makeup | Rs 5000 onwards | about 120 min (owner approval) |
+
+Conversation order the agent follows:
+1. Greet, ask which service, show the menu if asked.
+2. Ask preferred day and time, call `check_availability`, show free slots.
+3. Ask name and 10-digit WhatsApp number, call `hold_seat`.
+4. Call `create_payment_link`. The advance is Rs 299 for every service and is adjusted in the final bill.
+5. After payment, confirm service, slot and advance paid.
+
+Special requests such as bridal makeup go to `log_objection` so the owner can confirm.
