@@ -1,7 +1,7 @@
 """30 salon leads with different habits, run through the real endpoints on a fake clock.
 
-The salon's three windows hold 18 chairs, which is fewer than the personas need, so the simulation
-opens a second weekend as well.
+The personas book weekend windows. The three of them hold 18 chairs, which is fewer than the
+personas need, so the simulation opens a second weekend as well.
 """
 import argparse
 import json
@@ -17,14 +17,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from brain import kipps_contacts
 from brain.stats import collect
 from brain.db import connect
-from db.seed import SLOTS, add_window
+from db.seed import WEEKEND_SLOTS, add_window
 from scripts.sim import ENV, Sim, simulation
 
 LANGS = ("hinglish", "hi", "en")
 RACE_SLOT = "slot-race"  # one chair, several buyers
 # The same three windows a week later, as slot-4 to slot-6.
 NEXT_WEEKEND = {f"slot-{n}": (f"Next {name}", tier)
-                for n, (name, tier) in enumerate(SLOTS.values(), len(SLOTS) + 1)}
+                for n, (name, tier) in enumerate(WEEKEND_SLOTS.values(), len(WEEKEND_SLOTS) + 1)}
 
 
 def together(*calls):

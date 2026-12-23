@@ -21,6 +21,23 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/AvailabilityRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -206,6 +223,7 @@
     "/tools/log_objection": {
       "post": {
         "summary": "Log Objection",
+        "description": "Tolerant on purpose: an LLM calls this, so odd input is cleaned up, never a 422.",
         "operationId": "log_objection_tools_log_objection_post",
         "parameters": [
           {
@@ -219,16 +237,6 @@
             }
           }
         ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ObjectionRequest"
-              }
-            }
-          }
-        },
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -661,6 +669,23 @@
   },
   "components": {
     "schemas": {
+      "AvailabilityRequest": {
+        "properties": {
+          "day": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Day"
+          }
+        },
+        "type": "object",
+        "title": "AvailabilityRequest"
+      },
       "DiscountRequest": {
         "properties": {
           "phone": {
@@ -741,43 +766,6 @@
           "lang"
         ],
         "title": "LanguageRequest"
-      },
-      "ObjectionRequest": {
-        "properties": {
-          "phone": {
-            "type": "string",
-            "title": "Phone"
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "price",
-              "time",
-              "think",
-              "trust",
-              "other",
-              "special_request"
-            ],
-            "title": "Type"
-          },
-          "text": {
-            "type": "string",
-            "maxLength": 1000,
-            "title": "Text"
-          },
-          "angry": {
-            "type": "boolean",
-            "title": "Angry",
-            "default": false
-          }
-        },
-        "type": "object",
-        "required": [
-          "phone",
-          "type",
-          "text"
-        ],
-        "title": "ObjectionRequest"
       },
       "OwnerReply": {
         "properties": {

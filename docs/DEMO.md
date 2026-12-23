@@ -1,6 +1,6 @@
 # 3-minute demo: Aurelia Studio
 
-Aurelia Studio is a made-up salon used as a placeholder. Weekend styling chairs are limited, and
+Aurelia Studio is a made-up salon used as a placeholder. Styling chairs are limited, Monday to Sunday, and
 clients pay a small booking advance to keep one.
 
 ## Before you start
@@ -16,7 +16,7 @@ clients pay a small booking advance to keep one.
 
 ## Script
 
-**0:00 Hook.** "Salons lose weekend bookings between 'how much?' and 'paid', and no-shows cost a
+**0:00 Hook.** "Salons lose bookings, Monday to Sunday, between 'how much?' and 'paid', and no-shows cost a
 chair. SeatLock holds the chair, takes the advance, chases it and only calls the owner when a human
 is needed."
 
@@ -50,7 +50,7 @@ Show it under "Pending escalations", then approve as the owner:
 Call owner_reply @{ from_phone = "<OWNER_PHONE>"; text = "APPROVE $($asked.escalation_ids[0])" }
 ```
 
-**2:20 Dashboard.** Chairs per window over two weekends, funnel, advances collected, refunds due, and
+**2:20 Dashboard.** Chairs per window, Monday to Sunday, funnel, advances collected, refunds due, and
 the outbox showing which language each lead got.
 
 **2:40 Numbers.** From 30 simulated leads: 20 paid (66.7%), 6 paid after a reminder, 10 holds

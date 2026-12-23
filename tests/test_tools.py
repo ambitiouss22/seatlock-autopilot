@@ -99,7 +99,8 @@ def test_concurrent_holds_on_last_chair(db_path):
 
 def test_slot_names_in_responses_and_messages(client, db_path):
     slots = client.post("/tools/check_availability", headers=KEY).json()["slots"]
-    assert [(s["slot"], s["slot_name"], s["tier"], s["amount_paise"]) for s in slots] == [
+    weekend = [s for s in slots if s["slot_name"].startswith(("Sat", "Sun"))]
+    assert [(s["slot"], s["slot_name"], s["tier"], s["amount_paise"]) for s in weekend] == [
         ("slot-1", "Sat 11:00 AM", "peak", 49900), ("slot-2", "Sat 4:00 PM", "off-peak", 29900),
         ("slot-3", "Sun 11:00 AM", "peak", 49900)]
     held = hold(client)
@@ -122,3 +123,36 @@ def test_the_window_decides_the_advance(client, sent):
 def test_unknown_tier_is_still_refused(client):
     body = {"phone": "919876543210", "slot": "slot-1", "tier": "vip"}
     assert client.post("/tools/hold_seat", headers=KEY, json=body).status_code == 422
+
+
+@pytest.mark.parametrize("day", ["Thu", "thu", "Thursday", "thursday", " THURS. "])
+def test_thursday_availability_accepts_loose_day_names(client, day):
+    slots = client.post("/tools/check_availability", headers=KEY, json={"day": day}).json()["slots"]
+    assert [(s["slot_name"], s["free"], s["amount_paise"]) for s in slots] == [
+        ("Thu 11:00 AM", 6, 29900), ("Thu 2:00 PM", 6, 29900),
+        ("Thu 5:00 PM", 6, 29900), ("Thu 7:00 PM", 6, 29900)]
+
+
+def test_unknown_day_is_rejected(client):
+    res = client.post("/tools/check_availability", headers=KEY, json={"day": "someday"})
+    assert res.status_code == 422
+
+
+def test_thursday_hold_and_full_window(client):
+    def hold(n):
+        body = {"phone": f"9190000000{n:02d}", "slot": "slot-thu-1400", "tier": "off-peak"}
+        return client.post("/tools/hold_seat", headers=KEY, json=body).json()
+
+    first = hold(1)
+    assert (first["status"], first["slot_name"], first["amount_paise"]) == ("held", "Thu 2:00 PM", 29900)
+    assert [hold(n)["status"] for n in range(2, 7)] == ["held"] * 5
+    assert hold(7)["status"] == "sold_out"
+    assert free(client, "slot-thu-1400") == 0
+
+
+def test_weekday_windows_are_off_peak_and_weekend_is_unchanged(client):
+    slots = client.post("/tools/check_availability", headers=KEY).json()["slots"]
+    weekend = {"Sat 11:00 AM": 49900, "Sat 4:00 PM": 29900, "Sun 11:00 AM": 49900}
+    assert len(slots) == 23
+    assert {s["slot_name"]: s["amount_paise"] for s in slots if s["slot_name"] in weekend} == weekend
+    assert {s["amount_paise"] for s in slots if s["slot_name"] not in weekend} == {29900}

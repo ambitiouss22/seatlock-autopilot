@@ -2,7 +2,7 @@
 
 ## Pitch (about 150 words)
 
-Salons lose weekend bookings in the gap between "how much?" and "paid". Chairs are limited, and a
+Salons lose bookings, Monday to Sunday, in the gap between "how much?" and "paid". Chairs are limited, and a
 client who vanishes after asking costs the salon a slot it could have sold.
 
 SeatLock Autopilot turns the Kipps WhatsApp Agent into a salon sales autopilot for Aurelia Studio, a
@@ -42,4 +42,7 @@ took lands on a refund list instead of being lost.
   laptop and tunnel are.
 - **Simulated numbers.** Conversion and recovery figures come from scripted personas. They show the
   flows work; they do not predict real sales.
+- **No calendar dates.** Windows are weekly slots without calendar dates, so once a window's chairs
+  are booked it stays full until released. Unpaid holds expire on their own; nothing releases a paid
+  chair automatically yet.
 - **Single process.** Link creation uses an in-memory lock, so run one server process.

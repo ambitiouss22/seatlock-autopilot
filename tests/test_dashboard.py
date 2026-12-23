@@ -30,7 +30,10 @@ def test_stats_counts_and_masking(client, db_path, clock):
     data = response.json()
     assert data["funnel"] == {"leads": 1, "held": 1, "link_sent": 1, "paid": 1}
     assert data["revenue_paise"] == 49900 and data["nudge_recoveries"] == 1
-    assert data["slots"][0] == {
+    names = [s["name"] for s in data["slots"]]
+    assert names[:5] == ["Mon 11:00 AM", "Mon 2:00 PM", "Mon 5:00 PM", "Mon 7:00 PM", "Tue 11:00 AM"]
+    assert names[-4:] == ["Fri 7:00 PM", "Sat 11:00 AM", "Sat 4:00 PM", "Sun 11:00 AM"]
+    assert next(s for s in data["slots"] if s["slot"] == "slot-1") == {
         "slot": "slot-1", "name": "Sat 11:00 AM", "free": 5, "held": 0, "sold": 1}
     assert {m["template"] for m in data["outbox"]} == {"seat_held", "payment_nudge", "seat_confirmed"}
     assert PHONE not in response.text

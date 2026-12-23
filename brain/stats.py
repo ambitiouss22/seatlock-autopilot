@@ -7,6 +7,7 @@ from brain.clock import iso, stamp
 from brain.db import slot_name
 from brain.event_text import describe, describe_escalation
 from brain.phone import mask
+from brain.windows import window_order
 
 # Paid after a nudge or last call went out for that hold.
 RECOVERED = (
@@ -47,6 +48,7 @@ def collect(conn: sqlite3.Connection, now: datetime) -> dict:
 
     for row in slots:
         row["name"] = slot_name(conn, row["slot"])
+    slots.sort(key=lambda row: window_order(row["name"]))
     for row in escalations:  # before the phone is masked
         row["payload"] = json.loads(row["payload"])
         row["text"] = describe_escalation(conn, row["reason"], row["payload"], row["phone"])

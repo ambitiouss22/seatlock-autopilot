@@ -8,6 +8,8 @@ Built for the Kipps.AI Developer Hackathon. Honest limits are in `docs/SUBMISSIO
 
 ## The flow
 
+Appointments run Monday to Sunday.
+
 chat → pick a service → pick a day and time → check live chair capacity → hold a chair for
 16 minutes → Razorpay test payment link → paid → confirmed.
 
@@ -15,8 +17,8 @@ chat → pick a service → pick a day and time → check live chair capacity �
 
 The agent first shows the services menu (haircut, hair spa, colour, facial, manicure and pedicure,
 bridal makeup), then asks for a day and time and checks live chair availability for that slot before
-holding it. The advance is Rs 299 for every service and is adjusted in the final bill. The full menu
-and the conversation order are in `docs/KIPPS_AGENT_SETUP.md`.
+holding it. The booking advance is set by the window and is adjusted in the final bill: Rs 499 for Saturday 11:00 AM and Sunday 11:00 AM, Rs 299 for Saturday 4:00 PM and every Monday to Friday window.
+The full menu and the conversation order are in `docs/KIPPS_AGENT_SETUP.md`.
 
 Limit: the menu is handled by the agent. Seat capacity is locked at chair level and is shared across
 services; service-wise duration is a next step.
@@ -117,7 +119,7 @@ $env:DB_PATH = "demo.db"; $env:SEATLOCK_OFFLINE = "1"
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-132 passing at the time of writing. No test makes a real network call.
+148 passing at the time of writing. No test makes a real network call.
 
 ## More
 

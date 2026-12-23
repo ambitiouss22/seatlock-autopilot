@@ -23,6 +23,7 @@ from brain.lifecycle import release_expired
 from brain.payments import create_link_for_hold, precreate_link
 from brain.phone import normalize
 from brain.templates import money
+from brain.windows import day_index, window_order
 
 # Razorpay needs a link to expire at least 15 minutes ahead, and it is made as soon as a seat is held.
 HOLD_MINUTES = 16
@@ -79,6 +80,10 @@ router = APIRouter(
     route_class=LoggedRoute,
     dependencies=[Depends(require_tool_key)],
 )
+
+
+class AvailabilityRequest(BaseModel):
+    day: str | None = None
 
 
 class HoldRequest(BaseModel):
@@ -173,7 +178,12 @@ def hold_seat(
 
 
 @router.post("/check_availability", name="check_availability")
-def check_availability(db: Db, now: Now) -> dict:
+def check_availability(db: Db, now: Now, body: AvailabilityRequest | None = None) -> dict:
+    wanted = None
+    if body and body.day and body.day.strip():
+        wanted = day_index(body.day)
+        if wanted is None:
+            raise HTTPException(status_code=422, detail="Unknown day")
     rows = db.execute(
         f"SELECT slot, SUM({CLAIMABLE}) AS free FROM seats GROUP BY slot ORDER BY slot",
         (stamp(now),),
@@ -186,6 +196,9 @@ def check_availability(db: Db, now: Now) -> dict:
         if tier in advances:  # so the agent can quote the advance before holding
             slot |= {"tier": tier, "amount_paise": advances[tier]}
         slots.append(slot)
+    slots.sort(key=lambda s: window_order(s["slot_name"]))
+    if wanted is not None:
+        slots = [s for s in slots if day_index(s["slot_name"]) == wanted]
     result = {"slots": slots}
     log_event(db, "check_availability", result, now)
     return result

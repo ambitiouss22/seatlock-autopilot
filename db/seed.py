@@ -7,10 +7,16 @@ import sqlite3
 from brain.db import connect, init_db, log_event
 
 # id: (name shown to people, booking advance). The ids are what the tools use; keep them stable.
-SLOTS = {
+WEEKEND_SLOTS = {
     "slot-1": ("Sat 11:00 AM", "peak"),
     "slot-2": ("Sat 4:00 PM", "off-peak"),
     "slot-3": ("Sun 11:00 AM", "peak"),
+}
+WEEKDAY_TIMES = (("1100", "11:00 AM"), ("1400", "2:00 PM"), ("1700", "5:00 PM"), ("1900", "7:00 PM"))
+SLOTS = WEEKEND_SLOTS | {
+    f"slot-{day.lower()}-{key}": (f"{day} {time}", "off-peak")
+    for day in ("Mon", "Tue", "Wed", "Thu", "Fri")
+    for key, time in WEEKDAY_TIMES
 }
 CHAIRS_PER_SLOT = 6
 PRICE_TIERS = {"off-peak": 29900, "peak": 49900}  # booking advance, in paise
