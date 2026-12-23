@@ -1,5 +1,7 @@
 # SeatLock Autopilot
 
+Demo Video- https://youtu.be/mY3kzNEs_UU
+
 A salon appointment sales autopilot for **Aurelia Studio** (a fictional brand), built for the Kipps
 WhatsApp Agent. The agent does the talking. This FastAPI backend owns the chairs, the money and the
 timers, so a chair is never sold twice.
